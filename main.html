@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Math the Spot | Main</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" />    
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="container navbar" aria-label="Main navigation">
+        <div class="logo">
+          <img class="logo-mark" src="Assets/Logo%201.svg" alt="Math the Spot logo">
+          <h2>Math the Spot</h2>
+        </div>
+
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-btn">Home</a></li>
+          <li><a href="course.html" class="nav-btn">Course</a></li>
+          <li><a href="about.html" class="nav-btn">About Us</a></li>
+          <li><a href="main.html" class="nav-cta active">Get Started</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="container page-section study-layout">
+        <div class="study-welcome">
+          <p class="eyebrow">Your learning dashboard</p>
+          <h1>Ready to study?</h1>
+          <p>Choose a section from the menu to browse lessons, practice a topic, or check your progress.</p>
+        </div>
+
+        <aside class="study-rail" aria-label="Study dashboard">
+          <button type="button" class="study-rail-btn" onclick="openStudyPanel('practice')">
+            <span class="study-rail-icon" aria-hidden="true">∑</span>
+            <span><strong>Practice Sets</strong><small>Choose a quiz topic</small></span>
+            <span class="study-rail-arrow" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="study-rail-btn" onclick="openStudyPanel('lessons')">
+            <span class="study-rail-icon" aria-hidden="true">▤</span>
+            <span><strong>Lessons</strong><small>Browse calculus topics</small></span>
+            <span class="study-rail-arrow" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="study-rail-btn" onclick="openStudyPanel('progress')">
+            <span class="study-rail-icon" aria-hidden="true">↗</span>
+            <span><strong>Progress Tracker</strong><small>Review your answers</small></span>
+            <span class="study-rail-arrow" aria-hidden="true">›</span>
+          </button>
+        </aside>
+      </section>
+
+      <div id="drawer-backdrop" class="drawer-backdrop hidden" onclick="closeStudyPanel()"></div>
+      <aside id="study-drawer" class="study-drawer hidden" role="dialog" aria-modal="true" aria-labelledby="study-drawer-title">
+        <header class="study-drawer-header">
+          <div>
+            <p class="drawer-eyebrow">Math the Spot</p>
+            <h2 id="study-drawer-title">Practice Sets</h2>
+          </div>
+          <button type="button" class="icon-close-btn" aria-label="Close panel" onclick="closeStudyPanel()">×</button>
+        </header>
+
+        <section id="drawer-practice" class="drawer-section">
+          <p class="drawer-description">Choose a quiz topic, then select a difficulty. Limits questions and solutions are read from equation.tex each time you open the quiz.</p>
+          <p id="equation-source-status" class="equation-source-status" role="status" hidden></p>
+          <div id="practice-topic-list" class="practice-topic-list">
+            <button type="button" class="practice-topic-btn" onclick="openPracticeModule('limits')">
+              <strong>Limits &amp; Continuity</strong><span>Choose a difficulty and practice limits</span>
+            </button>
+          </div>
+          <div id="limits-difficulty-selection" class="hidden">
+            <button type="button" class="back-choices-btn" onclick="backToPracticeTopics()">← All quiz topics</button>
+            <p class="drawer-description">Choose a level to begin.</p>
+            <div id="limits-level-list" class="practice-topic-list" aria-label="Limits difficulty levels"></div>
+          </div>
+        </section>
+
+        <section id="drawer-lessons" class="drawer-section hidden">
+          <p class="drawer-description">Open a lesson to read its notes.</p>
+          <div class="lesson-list">
+            <a id="open-limits-lesson" class="lesson-list-card" href="#lesson-overlay" onclick="openLimitsLesson(event)">
+              <h3>Limits &amp; Continuity</h3>
+              <p>Understand how functions behave near a point and what it means for a function to be continuous.</p>
+              <span class="lesson-card-hint">Read lesson notes <span aria-hidden="true">→</span></span>
+            </a>
+            <article><h3>Derivatives</h3><p>Learn about slopes, instantaneous change, and the rules for differentiating functions.</p></article>
+          </div>
+        </section>
+
+        <section id="drawer-progress" class="drawer-section hidden">
+          <p class="drawer-description">Your submitted answers are tracked here during this visit.</p>
+          <div id="progress-summary" class="progress-summary"></div>
+          <div id="progress-topic-list" class="progress-topic-list"></div>
+        </section>
+      </aside>
+
+      <div id="lesson-overlay" class="lesson-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="lesson-module-title">
+        <section class="lesson-module">
+          <header class="lesson-module-header">
+            <div>
+              <p class="drawer-eyebrow">Lesson notes</p>
+              <h2 id="lesson-module-title">Limits and Continuity</h2>
+            </div>
+            <button id="lesson-close-button" type="button" class="icon-close-btn" aria-label="Close lesson" onclick="closeLessonModule()">×</button>
+          </header>
+          <a id="lesson-open-pdf" class="lesson-open-pdf" href="lesson.pdf" target="_blank" rel="noopener noreferrer">
+            Open lesson in your browser <span aria-hidden="true">↗</span>
+          </a>
+          <p id="lesson-source-status" class="equation-source-status" role="status" hidden></p>
+          <iframe id="lesson-pdf" class="lesson-pdf-frame" title="Rendered LaTeX lesson"></iframe>
+        </section>
+      </div>
+
+      <div id="quiz-overlay" class="quiz-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="quiz-module-title">
+        <section class="quiz-focus-module" aria-live="polite">
+          <header class="quiz-focus-header">
+            <div>
+              <p class="drawer-eyebrow">Practice module</p>
+              <h2 id="quiz-module-title"></h2>
+            </div>
+            <button type="button" class="icon-close-btn" aria-label="Close quiz" onclick="closePracticeModule()">×</button>
+          </header>
+          <div id="quiz-question-indicators" class="quiz-question-indicators" aria-label="Question results"></div>
+          <div class="quiz-question-card">
+            <p id="quiz-question-count" class="quiz-question-count"></p>
+            <p id="quiz-question-text" class="quiz-q"></p>
+            <form id="quiz-answer-form" class="quiz-answer-form">
+              <div id="quiz-choice-list" class="quiz-choice-list" role="radiogroup" aria-label="Answer choices" hidden></div>
+              <div class="quiz-input-row">
+                <input type="text" id="quiz-answer-input" aria-label="Your answer" placeholder="Your answer..." autocomplete="off" />
+                <button type="submit" class="quiz-submit-btn">Submit answer</button>
+              </div>
+            </form>
+            <p id="quiz-feedback" class="feedback-msg" aria-live="polite"></p>
+            <button type="button" id="quiz-show-solution" class="quiz-show-solution hidden">Show Solution</button>
+            <div id="quiz-solution" class="quiz-solution" hidden></div>
+          </div>
+          <div class="quiz-navigation">
+            <button type="button" class="quiz-nav-btn" onclick="changeQuizQuestion(-1)">← Previous</button>
+            <button type="button" class="quiz-nav-btn" onclick="changeQuizQuestion(1)">Next →</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <h2>Follow Us On:</h2>
+        <div class="footer-row">
+          <div>
+            <a class="footer-social-link" href="https://www.facebook.com/share/18Y3DguCjS/" target="_blank" rel="noopener noreferrer" aria-label="Facebook - Math the Spot">
+              <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+              <h4>Math the Spot</h4>
+            </a>
+          </div>
+          <div>
+            <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+            <span>
+              <h4>@maththespot</h4>
+            </span>
+          </div>
+          <div>
+            <a class="footer-social-link" href="https://www.instagram.com/math.the.spot/" target="_blank" rel="noopener noreferrer" aria-label="Instagram - Math the Spot">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              <h4>@math.the.spot</h4>
+            </a>
+            </div>
+        </div>
+      <p>&copy; 2026 Math the Spot. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

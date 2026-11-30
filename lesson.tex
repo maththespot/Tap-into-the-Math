@@ -1,0 +1,351 @@
+\documentclass[12pt,legalpaper]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{theorems}
+
+% Define a colored theorem box
+\newtcbtheorem[number within=section]{mytheorem}{Theorem}{
+    colback=blue!5,          % Background color
+    colframe=blue!50!black,  % Frame color
+    fonttitle=\bfseries,     % Title font
+    sharp corners            % Square corners
+}{th}
+
+% Define a colored definition box
+\newtcbtheorem[use counter from=mytheorem, number within=section]{mydef}{Definition}{
+    colback=green!5,
+    colframe=green!35!black,
+    fonttitle=\bfseries
+}{def}
+
+% Remark
+\newtcbtheorem[use counter from=mytheorem, number within=section]{myremark}{Remark}{
+    colback=orange!8,
+    colframe=orange!60!black,
+    fonttitle=\bfseries,
+    sharp corners
+}{rem}
+
+\begin{document}
+\begin{titlepage}
+    \centering
+    \vspace*{\fill}
+    \vspace{1.5cm}
+    {\Huge\bfseries Calculus\par}
+    \vspace{0.75cm}
+    {\large Math the Spot\par}
+    \vspace*{\fill}
+\end{titlepage}
+
+\tableofcontents
+
+\pagebreak
+
+\section{Limits}
+
+\subsection{Intuitive Idea of a Limit}
+
+Calculus begins with the concept of limits, which descrive the behavoir of a function as it approaches a particular value. Limits are important because they form the foundation of derivatives and other key concept in calculus
+
+\vspace{0.5em}
+\noindent\textbf{Example 1:} \\[0.5em]
+We start by considering a function
+\[
+    f(x) = \frac{x^2 + 3x - 10}{x - 2}
+\]
+
+Notice the the function at $x = 2$ because division by $0$ is not allowed. However, by evaluating the function for values of $x$ close to $2$
+\begin{center}
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+        \hline
+        $x$ & $1.9$ & $1.99$ & $1.999$ & $1.9999$ & $2$ & $2.0001$ & $2.001$ & $2.01$ & $2.1$ \\
+        \hline
+        $f(x)$ & $6.9$ & $6.99$ & $6.999$ & $6.9999$ & undefined & $7.0001$ & $7.001$ & $7.01$ & $7.1$ \\
+        \hline
+    \end{tabular}
+\end{center}
+
+\noindent The number to which the function value gets closer and closer is what we will call the limit of the function as $x$ approaches $a$
+
+\vspace{0.5em}
+\begin{mydef}{Limit of a Function}{}
+    Let $f$ be a function defined one some open interval $I$ containing $a$, except possibly at $a$, and let $L \in \mathbb{R}$. We say that the limit of $f(x)$ as $x$ approaches $a$ is $L$, denoted by
+    \[
+        \lim_{x \to a}f(x) = L
+    \]
+    If the values of $f(x)$ get closer and closer to $L$ as the values of $x$ not equal to $a$, get closer and closer to $a$. If no such $L \in \mathbb{R}$ exists, then we say that the limit does not exist.
+
+    A function does not need to be defines at  $x = a$ for a limit to exist. What matters is the behavior of the function as it approaches that point.
+\end{mydef}
+
+
+
+\vspace{0.5em}
+\noindent\textbf{Example 2:} \\[0.5em]
+The signum function is defined by
+\[ 
+    sgn(x) =
+    \begin{cases}
+        1, & \text{if } x > 0 \\
+        0, & \text{if } x = 0 \\
+        -1, & \text{if } x < 0
+    \end{cases}
+\]
+As $x$ approaches $0$ from the right, the function approaches $1$. As $x$ approaches $0$ from the left, the function approaches $-1$. Hence, $sgn(x)$ does not approach a single value as $x$ approaches $0$.
+Therefore, the limit of $sgn(x)$ as $x$ approaches $0$ does not exist.
+
+\vspace{0.5em}
+\noindent\textbf{Example 3:} \\[0.5em]
+Let
+\[
+    g(x) =
+    \begin{cases}
+        \cos{\left( \frac{1}{x} \right)}, & x \neq 0 \\
+        0, & x = 0
+    \end{cases}
+\]
+
+\vspace{0.5em}
+\noindent Consider the following table of values.
+\begin{center}
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline
+        $x$ & $\frac{1}{2 \pi}$ & $\frac{1}{3 \pi}$ & $\frac{1}{4 \pi}$ & $\frac{1}{5 \pi}$ & $\frac{1}{6 \pi}$ & $\cdots$ & $0$ \\
+        \hline
+        $g(x)$ & $1$ & $-1$ & $1$ & $-1$ & $1$ & $\cdots$ & does not exist \\
+        \hline
+    \end{tabular}
+\end{center}
+Since the values of $g(x)$ oscillate between $1$ and $-1$ as $x$ approaches $0$. The fucntion does not approach a signle value.
+Therefore,
+\[
+    \lim_{x \to 0}{g(x)} \, \text{ does not exist}
+\]
+
+\vspace{0.5em}
+\noindent\textbf{Example 4:} \\[0.5em]
+Let
+\[
+    h(x) = \frac{5}{x^2}
+\]
+Observe that the values of $h(x)$ increase without bound as $x$ approaches $0$. In particular, if we consider the following table of values:
+\vspace{0.5em}
+\begin{center}
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+        \hline
+        $x$ & $-1$ & $-0.1$ & $-0.01$ & $\cdots$ & $0$ & $\cdots$ & $0.01$ & $0.1$ & $1$ \\
+        \hline
+        $h(x)$ & $5$ & $500$ & $50,000$ & $\cdots$ & $\infty$ & $\cdots$ & $50,000$ & $500$ & $5$ \\
+        \hline 
+    \end{tabular}
+\end{center}
+We see that the values of $h(x)$ do not approach any finite number as $x \to 0$. Hence,
+\[
+    \lim_{x \to 0}h(x) \, \text{ does not exist}
+\]
+
+\subsection{Formal Definition of Limits}
+
+\vspace{0.5em}
+\begin{mydef}{Formal Definition of Limits}{}
+    Let $f$ be a function defined on some open interval $I$ containing $a$, except possibly at $a$. We say that
+    \[
+        \lim_{x \to a}{f(x)} = L
+    \]
+    if and only if for every $\epsilon > 0$, there exist $\delta > 0$ such that $\left\lvert f(x) - L \right\rvert < \epsilon$ whenever $0 < \left\lvert x - a \right\rvert < \delta$
+\end{mydef}
+
+
+\noindent In other word, by choosing $x$ sufficiently close to $a$, we can make $f(x)$ as close as we want to $L$.
+
+\vspace{0.5em}
+\noindent To prove that
+\[
+    \lim_{x \to a}{f(x)} = L
+\]
+We begin the proof, with "Let $\epsilon > 0$ be given". Our goal is to find a $\delta > 0$ such that whenever $0 < \left\lvert x - a \right\rvert$ it follows that $\left\lvert f(x) - L \right\rvert < \epsilon$ 
+
+\vspace{0.5em}
+\noindent\textbf{Example 1:}
+
+\noindent Show that $\displaystyle \lim_{x \to 1}{(2x + 1)} = 3$
+\begin{proof}
+    Let $\epsilon > 0$ be given. We need to show that there exists $\delta > 0$ such that whenever $0 < \left\lvert x - 1 \right\rvert < \delta$, then $\left\lvert (2x + 1) - 3 \right\rvert < \epsilon$. To find $\delta$, we observe that
+    \begin{align*}
+        \left\lvert (2x + 1) - 3 \right\rvert &= \left\lvert 2x - 2 \right\rvert \\
+        &= 2 \left\lvert x - 1 \right\rvert
+    \end{align*}
+    We see that if we take $\delta = \frac{\epsilon}{2}$ and assume that $0 < \left\lvert x - 1 \right\rvert < \delta$, then 
+    \begin{align*}
+            \left\lvert (2x + 1) - 3 \right\rvert &= 2 \left\lvert x - 1 \right\rvert \\
+            &= 2 \delta \\
+            &= 2 \left( \frac{\epsilon}{2} \right) \\
+            &= \epsilon
+    \end{align*}
+    Therefore,
+    \[
+        \lim_{x \to 1}{(2x + 1)} = 3
+    \]
+\end{proof}
+
+\begin{mytheorem}{Uniqueness of Limits}{Formal Definition of Limits}
+    If $f(x)$ has a limit $L$ as $x \to a$, then it is unique
+\end{mytheorem}
+
+\vspace{1em}
+\subsection{Limit Theorems}
+
+\begin{mytheorem}{Limit Law}{Limit Theorem}
+    Let $f(x)$ and $g(x)$ be function defined on some open interval containing $a$, except possibly at $a$.
+    \begin{enumerate}
+        \item If $\displaystyle \lim_{x \to a}{f(x)}$ exists, then it is unique
+        \item If $c \in \mathbb{R}$, then $\displaystyle \lim_{x \to c}{c} = c$.
+        \item $\displaystyle \lim_{x \to a}x = a$
+        \item If $c \in \mathbb{R}$ and $n \in \mathbb{N}$, then
+        \begin{enumerate}
+            \item $\displaystyle \lim_{x \to a}{\left( f(x) + g(x) \right)} = \lim_{x \to a}f(x) + \lim_{x \to a}g(x)$
+            \item $\displaystyle \lim_{x \to a}{\left( c \cdot f(x) \right)} = c \cdot \lim_{x \to a}f(x)$
+            \item $\displaystyle \lim_{x \to a}{\left( f(x) \cdot g(x) \right)} = \lim_{x \to a}{f(x)} \cdot \lim_{x \to a}{g(x)}$
+            \item $\displaystyle \lim_{x \to a}{\frac{f(x)}{g(x)}} = \frac{\lim_{x \to a}{f(x)}}{\lim_{x \to a}{g(x)}}$, where $\displaystyle \lim_{x \to a} g(x) \neq 0$
+            \item $\displaystyle \lim_{x \to a}{\left[ f(x) \right]^n} = \left[ \lim_{x \to a} f(x) \right]^n$
+            \item $\displaystyle \lim_{x \to a}{\sqrt[n]{f(x)}} = \sqrt[n]{\lim_{x \to a}{f(x)}}$, where $n > 1$ and $\lim_{x \to a} f(x) > 0$ if $n$ is even
+        \end{enumerate}
+    \end{enumerate}
+\end{mytheorem}
+
+\noindent\textbf{Example}
+\begin{enumerate}
+    % 1
+    \item Determine $\displaystyle \lim_{x \to -1}(2x^3 - 4x^2 + 1)$
+    
+    \noindent\textbf{Solution:}
+    \begin{align*}
+            \lim_{x \to -1}(2x^3 - 4x^2 + 1) &= \lim_{x \to -1} 2x^3 - \lim_{x \to -1} 4x^2 + \lim_{x \to -1} 1 \\
+            &= 2 \lim_{x \to -1} x^3 - 4 \lim_{x \to -1} x^2 + 1 \\
+            &= 2(-1)^3 - 4(-1)^2 + 1 \\
+            &= -5
+    \end{align*}
+
+    Therefore,
+    \[
+        \boxed{\lim_{x \to -1} \left( 2x^3 - 4x^2 + 1 \right) = -5}
+    \]
+
+    % 2
+    \item $\displaystyle \lim_{x \to 2} \frac{x^3 + 5x}{x + 8}$
+    
+    \noindent\textbf{Solution:}
+    \begin{align*}
+        \lim_{x \to 2} \frac{x^3 + 5x}{x + 8} &= \frac{\lim_{x \to 2} (x^3 + 5x)}{\lim_{x \to 2} (x + 8)} \\
+        &= \frac{\lim_{x \to 2} x^3 + \lim_{x \to 2} 5x}{\lim_{x \to 2} x + \lim_{x \to 2} 8} \\
+        &= \frac{\left( \lim_{x \to 2} \right)^2 + 5 \lim_{x \to 2} x}{\lim_{x \to 2} + \lim_{x \to 2} 8} \\
+        &= \frac{(2)^2 + 5(2)}{2 + 8} \\
+        &= \frac{8 + 10}{10} \\
+        &= \frac{18}{10} \\
+        &= \frac{9}{5}
+    \end{align*}
+
+    Therefore, 
+    \[
+        \boxed{\lim_{x \to 2} \frac{x^3 + 5x}{x + 8} = \frac{9}{5}}
+    \]
+
+    % 3
+    \item $\displaystyle \lim_{x \to 4} \sqrt{2x^3 - x^2 + 9}$
+    
+    \noindent\textbf{Solution:}
+    \begin{align*}
+        \lim_{x \to 4} \sqrt{2x^3 - x^2 + 9} &= \sqrt{\lim_{x \to 4} (2x^3 - x^2 + 9)} \\
+        &= \sqrt{2 \left( \lim_{x \to 4} x \right)^3 - \left( \lim_{x \to 4} x \right)^2 + \left( \lim_{x \to 4} 9 \right)} \\
+        &= \sqrt{2(4)^3 - (4)^2 + 9} \\
+        &= \sqrt{128 - 16 + 9} \\
+        &= \sqrt{121} \\
+        &= 11
+    \end{align*}
+
+    Therefore,
+    \[
+        \boxed{\lim_{x \to 4} \sqrt{2x^3 - x^2 + 9} = 11}
+    \]
+\end{enumerate}
+
+\vspace{0.5em}
+\noindent\textbf{Theorem}
+
+Let $f$ be a polynomial or rational function. if $a \in \text{dom}f$, then $$\displaystyle \lim_{x \to a} f(x) = f(a)$$
+
+\noindent\textbf{Example}
+\begin{enumerate}
+    \item Evaluate $\displaystyle \lim_{x \to 1} (2x^3 - x^2 + 4x + 1)$
+    
+    \noindent\textbf{Solution: }
+    \begin{align*}
+        \lim_{x \to 1} (2x^3 - x^2 + 4x + 1) &= 2(1)^3 - (1)^2 + 4(1) + 1 \\
+        &= 6
+    \end{align*} 
+\end{enumerate}
+
+\begin{mydef}{Indeterminate Form of Type $\frac{0}{0}$}{}
+    If $\displaystyle \lim_{x \to a} f(x) = $ and $\displaystyle \lim_{x \to a} g(x)$, then $\displaystyle \lim_{x \to a} \frac{f(x)}{g(x)}$ is called an indeterminate form of type $\left( \frac{0}{0} \right)$
+\end{mydef}
+
+\begin{myremark}{Remark}{}
+    \begin{enumerate}
+        \item It is important to note that $\displaystyle \frac{f(x)}{g(x)}$ is undefined when both $f(a) = 0$ and $g(a) = 0$. The term indeterminate only appliers to the limit $\displaystyle \lim_{x \to a} \frac{f(x)}{g(x)}$ and not the function value $\displaystyle \frac{f(a)}{g(a)}$
+        \item A limit that is indeterminate of type $\left( \frac{0}{0} \right)$ may exist, and can often be evaluated by factoing, cancellation of common factors, and rationalization.
+    \end{enumerate}
+\end{myremark}
+
+\vspace{0.5em}
+\noindent\textbf{Example}
+\begin{enumerate}
+    \item $\displaystyle \lim_{x \to 1} \frac{x^2 + 4x - 5}{x - 1}$
+    
+    \noindent\textbf{Solution:}
+    
+    The limit of both the numerator and denominator as $x$ approaches $1$ is $0$. Thus, this limit is an indeterminate form of type $\left( \frac{0}{0} \right)$.
+
+    Observe that
+    \[
+        x^2 + 4x - 5 = (x + 5)(x - 1)
+    \]
+
+    Thus, we may simplify the function as
+    \begin{align*}
+        \frac{x^2 + 4x - 5}{x - 1} &= \frac{(x + 5)(x - 1)}{x - 1} \\
+        &= x + 5, \quad \text{when } x \neq 1
+    \end{align*}
+
+    Therefore,
+    \begin{align*}
+        \lim_{x \to 1} \frac{x^2 + 4x - 5}{x - 1} &= \lim_{x \to 1} (x + 5) \\
+        &= 1 + 5 \\
+        &= \boxed{6}
+    \end{align*}
+
+    \item Evaluate $\displaystyle \lim_{x \to 9} \frac{x^2 - 81}{3 - \sqrt{x}}$
+    
+    \noindent\textbf{Solution:}
+    Again, this limit is an indeterminate form of type $\left( \frac{0}{0} \right)$. Observe that in its current form, the numerator and denominator do not have common factor, so we multiply the numerator and denominator by $3 + \sqrt{x}$ to get
+    \begin{align*}
+        \frac{x^2 - 81}{3 - \sqrt{x}} \cdot \frac{3 + \sqrt{x}}{3 + \sqrt{x}} &= \frac{(x - 9)(x + 9)(3 + \sqrt{x})}{9 - x} \\
+        &= \frac{-(9 - x)(x + 9)(3 + \sqrt{x})}{9 - x} \\
+        &= -(x + 9)(3 + \sqrt{x})
+    \end{align*}
+    when $x \neq 9$. Thus, we have
+    \begin{align*}
+        \lim_{x \to 9} \frac{x^2 - 81}{3 - \sqrt{x}} &= \lim_{x \to 9} -(x + 9)(3 + \sqrt{x}) \\
+        &= -(9 - 9)(3 + \sqrt{9}) \\
+        &= -(18)(6) \\
+        &= \boxed{-108}
+    \end{align*}
+
+\end{enumerate}
+\end{document}
